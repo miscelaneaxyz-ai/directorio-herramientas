@@ -1,0 +1,328 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio Completo de Herramientas Digitales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tool-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-10 px-4 shadow-xl border-b-4 border-indigo-500 text-center">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 tracking-tight">Directorio Tecnológico Unidades 1-3</h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Tu repositorio central de herramientas para la gestión del conocimiento, creación con IA y colaboración digital.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Search and Interaction -->
+        <div class="mb-10 flex flex-col md:flex-row gap-6 items-center justify-between bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <div class="relative w-full md:w-1/2">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                    <i class="fas fa-search"></i>
+                </span>
+                <input type="text" id="searchInput" placeholder="Filtrar por nombre (ej. Notion) o uso (ej. Video)..." class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all">
+            </div>
+            <div id="stats" class="bg-indigo-600 text-white px-6 py-2 rounded-xl font-bold text-sm shadow-md">
+                Cargando...
+            </div>
+        </div>
+
+        <!-- Grid de Tarjetas -->
+        <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Dinámico -->
+        </div>
+    </main>
+
+    <footer class="bg-white border-t py-12 mt-12">
+        <div class="max-w-6xl mx-auto text-center px-4">
+            <div class="flex justify-center gap-4 mb-6">
+                <div class="h-1 w-12 bg-indigo-500 rounded"></div>
+                <div class="h-1 w-12 bg-purple-500 rounded"></div>
+                <div class="h-1 w-12 bg-blue-500 rounded"></div>
+            </div>
+            <p class="text-gray-600 font-semibold mb-2">Herramienta de Consulta Académica</p>
+            <p class="text-gray-400 text-xs">Basado en el análisis de materiales de Unidades de Comunicación, Creación y Búsqueda de Información.</p>
+        </div>
+    </footer>
+
+    <script>
+        const tools = [
+            // UNIDAD 1: BÚSQUEDA Y GESTIÓN
+            {
+                nombre: "Google Scholar",
+                categoria: "Búsqueda Académica",
+                necesidad: "Validación de fuentes y literatura científica.",
+                descripcion: "Buscador de literatura científica. Permite localizar tesis, resúmenes y artículos de diversas fuentes en un solo lugar.",
+                origen: "Google (2004).",
+                relevancia: "Esencial para evitar la desinformación en entornos profesionales.",
+                planes: "100% Gratuito",
+                url: "https://scholar.google.com",
+                color: "bg-blue-100 text-blue-700",
+                icon: "fa-graduation-cap"
+            },
+            {
+                nombre: "DeepL",
+                categoria: "IA Traducción",
+                necesidad: "Traducción de textos técnicos con matices naturales.",
+                descripcion: "Considerado el mejor traductor del mundo por su precisión gramatical basada en redes neuronales profundas.",
+                origen: "Alemania (2017).",
+                relevancia: "Clave para la curación de información global.",
+                planes: "Gratis / Pro (Privacidad total)",
+                url: "https://www.deepl.com",
+                color: "bg-indigo-100 text-indigo-700",
+                icon: "fa-language"
+            },
+            {
+                nombre: "Mendeley",
+                categoria: "Gestión Bibliográfica",
+                necesidad: "Organizar conocimiento explícito y citas bibliográficas.",
+                descripcion: "Gestor de referencias y red social académica de Elsevier. Ayuda a gestionar PDFs y colaborar en investigaciones.",
+                origen: "Elsevier.",
+                relevancia: "Alta: Estándar para sistematizar el saber organizacional.",
+                planes: "Freemium (2GB gratis)",
+                url: "https://www.mendeley.com",
+                color: "bg-red-100 text-red-700",
+                icon: "fa-book-bookmark"
+            },
+            {
+                nombre: "Scopus",
+                categoria: "Base de Datos",
+                necesidad: "Análisis de tendencias científicas y minería de datos.",
+                descripcion: "Base de datos de referencias bibliográficas y citas de literatura revisada por pares.",
+                origen: "Elsevier.",
+                relevancia: "Fundamental para la vigilancia tecnológica de alto nivel.",
+                planes: "Suscripción Institucional",
+                url: "https://www.scopus.com",
+                color: "bg-orange-100 text-orange-700",
+                icon: "fa-database"
+            },
+            {
+                nombre: "Evernote",
+                categoria: "Gestión Notas",
+                necesidad: "Capturar conocimiento tácito y organizar ideas.",
+                descripcion: "Software de gestión de información personal que permite crear notas con texto, fotos y audios.",
+                origen: "Stepan Pachikov (2008).",
+                relevancia: "Excelente para el filtrado inicial de información (Curación).",
+                planes: "Gratis / Personal / Professional",
+                url: "https://evernote.com",
+                color: "bg-green-100 text-green-700",
+                icon: "fa-note-sticky"
+            },
+            {
+                nombre: "Perplexity AI",
+                categoria: "Búsqueda IA",
+                necesidad: "Búsqueda de información con citación de fuentes real.",
+                descripcion: "Un motor de búsqueda conversacional que responde citando directamente de dónde extrae la información.",
+                origen: "Ex-ingenieros de Google y OpenAI (2022).",
+                relevancia: "Sustituto moderno del buscador para análisis estratégico.",
+                planes: "Gratis / Pro",
+                url: "https://www.perplexity.ai",
+                color: "bg-teal-100 text-teal-800",
+                icon: "fa-magnifying-glass"
+            },
+
+            // UNIDAD 2: CREACIÓN
+            {
+                nombre: "ChatGPT",
+                categoria: "IA Texto",
+                necesidad: "Generar borradores, scripts y análisis de datos.",
+                descripcion: "Modelo de lenguaje a gran escala que actúa como asistente estratégico en la era del aprendizaje digital.",
+                origen: "OpenAI (2022).",
+                relevancia: "Máxima: Transformación de la productividad corporativa.",
+                planes: "Gratis / Plus (20 USD)",
+                url: "https://chat.openai.com",
+                color: "bg-emerald-100 text-emerald-800",
+                icon: "fa-robot"
+            },
+            {
+                nombre: "Copilot",
+                categoria: "IA Integrada",
+                necesidad: "Asistencia en creación de documentos y correos.",
+                descripcion: "IA integrada en el ecosistema de Microsoft 365 para optimizar el flujo de trabajo diario.",
+                origen: "Microsoft & OpenAI.",
+                relevancia: "Líder en adopción corporativa masiva.",
+                planes: "Gratis (Web) / Pro (Suscripción)",
+                url: "https://copilot.microsoft.com",
+                color: "bg-blue-600 text-white",
+                icon: "fa-compass"
+            },
+            {
+                nombre: "Midjourney",
+                categoria: "IA Imagen",
+                necesidad: "Generar visuales artísticos y de alta resolución.",
+                descripcion: "Generador de imágenes mediante prompts que destaca por su alto nivel estético y creativo.",
+                origen: "David Holz (2022).",
+                relevancia: "Referente en el sector de diseño y publicidad digital.",
+                planes: "Suscripción Mensual",
+                url: "https://www.midjourney.com",
+                color: "bg-purple-100 text-purple-700",
+                icon: "fa-palette"
+            },
+            {
+                nombre: "Sora",
+                categoria: "IA Video",
+                necesidad: "Creación de video realista a partir de texto.",
+                descripcion: "Modelo de IA capaz de generar escenas de video complejas con múltiples personajes y movimientos.",
+                origen: "OpenAI (2024).",
+                relevancia: "Futuro de la producción audiovisual sin cámaras.",
+                planes: "Fase de pruebas (Beta)",
+                url: "https://openai.com/sora",
+                color: "bg-pink-100 text-pink-700",
+                icon: "fa-video"
+            },
+            {
+                nombre: "Synthesia",
+                categoria: "IA Video / Avatar",
+                necesidad: "Producción de videos de capacitación con avatares.",
+                descripcion: "Crea videos de formación en minutos usando avatares de IA que hablan cualquier idioma.",
+                origen: "Londres (2017).",
+                relevancia: "Revolución en el e-learning corporativo.",
+                planes: "Starter / Creator / Enterprise",
+                url: "https://www.synthesia.io",
+                color: "bg-indigo-600 text-white",
+                icon: "fa-user-tie"
+            },
+
+            // UNIDAD 3: COLABORACIÓN
+            {
+                nombre: "Google Drive",
+                categoria: "Colaboración",
+                necesidad: "Sistematización y almacenamiento en la nube.",
+                descripcion: "Plataforma central para crear, compartir y editar documentos en tiempo real entre equipos.",
+                origen: "Google (2012).",
+                relevancia: "Infraestructura base del trabajo colaborativo.",
+                planes: "15GB Gratis / Google One",
+                url: "https://drive.google.com",
+                color: "bg-yellow-100 text-yellow-700",
+                icon: "fa-cloud-arrow-up"
+            },
+            {
+                nombre: "Slack",
+                categoria: "Comunicación",
+                necesidad: "Comunicación asíncrona y reducción de emails.",
+                descripcion: "Plataforma de mensajería basada en canales que centraliza las comunicaciones internas.",
+                origen: "Stewart Butterfield (2013).",
+                relevancia: "Eje de la cultura ágil en empresas tecnológicas.",
+                planes: "Gratis / Pro / Business+",
+                url: "https://slack.com",
+                color: "bg-purple-200 text-purple-800",
+                icon: "fa-comments"
+            },
+            {
+                nombre: "Notion",
+                categoria: "Gestión Conocimiento",
+                necesidad: "Wikis internas, bases de datos y gestión de tareas.",
+                descripcion: "Espacio de trabajo modular que permite crear sistemas de organización personalizados.",
+                origen: "San Francisco (2016).",
+                relevancia: "Herramienta 'todo-en-uno' más popular actualmente.",
+                planes: "Gratis / Plus / Business",
+                url: "https://www.notion.so",
+                color: "bg-gray-800 text-white",
+                icon: "fa-sitemap"
+            },
+            {
+                nombre: "Microsoft Teams",
+                categoria: "Comunicación Híbrida",
+                necesidad: "Videollamadas y gestión de proyectos integrada.",
+                descripcion: "Hub central para el trabajo en equipo que combina chat, video y archivos de Office.",
+                origen: "Microsoft (2017).",
+                relevancia: "Estándar de facto en el sector corporativo.",
+                planes: "Incluido en M365",
+                url: "https://www.microsoft.com/teams",
+                color: "bg-blue-100 text-blue-800",
+                icon: "fa-users-rectangle"
+            },
+            {
+                nombre: "Trello",
+                categoria: "Organización",
+                necesidad: "Gestión visual de flujos de trabajo (Kanban).",
+                descripcion: "Permite organizar proyectos en tableros, listas y tarjetas de forma muy intuitiva.",
+                origen: "Fog Creek Software (2011).",
+                relevancia: "Ideal para equipos que necesitan claridad visual rápida.",
+                planes: "Gratis / Standard / Premium",
+                url: "https://trello.com",
+                color: "bg-sky-100 text-sky-800",
+                icon: "fa-table-columns"
+            }
+        ];
+
+        const grid = document.getElementById('toolsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const stats = document.getElementById('stats');
+
+        function renderTools(filter = '') {
+            grid.innerHTML = '';
+            const f = filter.toLowerCase();
+            const filtered = tools.filter(t => 
+                t.nombre.toLowerCase().includes(f) || 
+                t.categoria.toLowerCase().includes(f) ||
+                t.necesidad.toLowerCase().includes(f)
+            );
+
+            stats.innerText = `${filtered.length} HERRAMIENTAS ACTIVAS`;
+
+            filtered.forEach(tool => {
+                const card = `
+                    <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full border-b-4 hover:border-indigo-400">
+                        <div class="p-6 flex-grow">
+                            <div class="flex justify-between items-start mb-5">
+                                <div class="w-14 h-14 ${tool.color} rounded-2xl flex items-center justify-center text-2xl shadow-sm">
+                                    <i class="fas ${tool.icon}"></i>
+                                </div>
+                                <span class="badge ${tool.color.includes('white') ? 'bg-gray-200 text-gray-700' : tool.color}">${tool.categoria}</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-gray-900 mb-1">${tool.nombre}</h3>
+                            <p class="text-xs font-bold text-indigo-600 mb-4 uppercase tracking-tighter">"${tool.necesidad}"</p>
+                            
+                            <div class="space-y-4">
+                                <p class="text-xs text-gray-600 leading-relaxed font-medium">${tool.descripcion}</p>
+                                <div class="grid grid-cols-2 gap-2 border-t pt-4">
+                                    <div>
+                                        <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest block">Origen</span>
+                                        <p class="text-[10px] text-gray-700 font-bold">${tool.origen}</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest block">Plan</span>
+                                        <p class="text-[10px] text-gray-700 font-bold">${tool.planes}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-gray-50/50 border-t border-gray-100">
+                            <a href="${tool.url}" target="_blank" class="w-full flex items-center justify-center px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-xs font-bold text-gray-800 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all shadow-sm">
+                                IR AL SITIO WEB <i class="fas fa-external-link ml-3"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => renderTools(e.target.value));
+        window.onload = () => renderTools();
+    </script>
+</body>
+</html>
